@@ -4,6 +4,8 @@
 
 > 给想入门 Web3 合约开发的人:从 0 写到 ERC20、NFT、Permit、DEX、闪电贷、代理升级和跨链桥。  
 > **50 节课 / 11 个单元 / 50 个 Foundry 实战项目**,每一课都能 `forge test` 跑通。
+>
+> 📖 **在线阅读完整指南**：[fone.cc/guides/solidity](https://fone.cc/guides/solidity/?utm_source=github&utm_medium=referral&utm_campaign=solidity_guide_20261205&utm_content=readme) — 网页版带章节目录与排版阅读体验，配合本仓库 50 个 Foundry 项目边学边跑 `forge test`。
 
 如果你只看过 Solidity 语法,但不知道怎么真正写项目、测合约、理解协议,这套教程就是为你准备的。
 

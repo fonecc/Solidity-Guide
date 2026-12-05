@@ -1,5 +1,7 @@
 # 0xF1 Solidity 实战教程
 
+[English guide](./README.en.md) · [学习路线](#学习路线) · [快速开始](#快速开始30-秒跑通) · [MIT](./LICENSE)
+
 > 给想入门 Web3 合约开发的人:从 0 写到 ERC20、NFT、Permit、DEX、闪电贷、代理升级和跨链桥。  
 > **50 节课 / 11 个单元 / 50 个 Foundry 实战项目**,每一课都能 `forge test` 跑通。
 
@@ -16,9 +18,33 @@
 - 看懂 Proxy、Transparent Proxy、UUPS、多签和跨链桥的核心设计
 - 知道每类合约最容易踩的安全坑,不把教学 demo 误当生产代码
 
-如果你觉得这套教程有用,可以先收藏 / Star,再从 [`navigation.md`](./navigation.md) 开始学习。
+![第 42 课 DEX：forge test 共 8 项通过，0 项失败](./docs/assets/forge-test-dex.gif)
 
-详细目录见 [`navigation.md`](./navigation.md),术语查询见 [`glossary.md`](./glossary.md),问题排查见 [`troubleshooting.md`](./troubleshooting.md)。
+第 42 课 DEX 的真实测试输出（10 秒回放，含 raw / oz 两套测试）。[Foundry CI](./.github/workflows/foundry.yml) 抽检首个合约、ERC20 和 DEX。
+
+## 学习路线
+
+```mermaid
+flowchart TD
+    A["01–03 · Foundry 入门"] --> B["04–23 · Solidity 基础、合约开发与综合练习"]
+    B --> C["24–38 · 代币标准、资产分发与链下授权"]
+    C --> D["39–43 · DeFi：ERC4626、DEX、Flashloan"]
+    D --> E["44–50 · 代理升级、多签与跨链"]
+```
+
+| 单元 | 课次 | 直达课程 |
+| --- | --- | --- |
+| 1. 开发环境与首个合约 | 1–3 | [为什么先学 Foundry](./01_Foundry/01_Why_Foundry.md) · [安装 Foundry 与初始化项目](./01_Foundry/02_Foundry_Setup.md) · [写第一个合约并完成编译、测试、脚本运行](./01_Foundry/03_First_Contract.md) |
+| 2. Solidity 基础 | 4–10 | [源文件结构与合约组成](./02_basics/04_Source_File_Structure.md) · [值类型与默认值](./02_basics/05_Value_Types.md) · [函数：定义、返回值、可见性](./02_basics/06_Function.md) · [数据存储位置](./02_basics/07_Data_Location.md) · [数组、结构体与映射](./02_basics/08_Array_Struct.md) · [映射类型 mapping](./02_basics/09_Mapping.md) · [常量与错误处理基础](./02_basics/10_Constants_Errors.md) |
+| 3. 合约开发核心 | 11–16 | [继承、接口、库与 import](./03_core/11_Inheritance_Interface_Library.md) · [Modifier 与权限控制](./03_core/12_Modifier.md) · [Event 与日志](./03_core/13_Event.md) · [ETH 收发与 fallback](./03_core/14_Eth_Fallback.md) · [合约调用：Call 与 Delegatecall](./03_core/15_Call_Delegatecall.md) · [ABI 编解码与 Selector](./03_core/16_ABI_Selector.md) |
+| 4. 进阶机制与安全 | 17–20 | [Create 与 Create2](./04_advanced/17_Create_Create2.md) · [删除合约与 selfdestruct](./04_advanced/18_Delete_Contract.md) · [Try-Catch 与异常处理](./04_advanced/19_TryCatch.md) · [常见安全问题与风险提醒](./04_advanced/20_Security_Risks.md) |
+| 5. 综合练习 | 21–23 | [综合练习 1：Counter 项目](./05_projects/21_Project_Counter.md) · [综合练习 2：SimpleBank 项目](./05_projects/22_Project_SimpleBank.md) · [综合练习 3：Voting 项目](./05_projects/23_Project_Voting.md) |
+| 6. 代币标准与 NFT | 24–27 | [ERC20 同质化代币](./06_standards/24_ERC20.md) · [ERC721 非同质化代币 (NFT)](./06_standards/25_ERC721.md) · [ERC1155 多资产混合](./06_standards/26_ERC1155.md) · [WETH 包装以太币](./06_standards/27_WETH.md) |
+| 7. 资产分发与治理 | 28–33 | [Faucet 水龙头](./07_distribution/28_Faucet.md) · [Airdrop 空投](./07_distribution/29_Airdrop.md) · [PaymentSplit 分账](./07_distribution/30_PaymentSplit.md) · [TokenVesting 线性释放](./07_distribution/31_TokenVesting.md) · [TokenLocker 锁仓](./07_distribution/32_TokenLocker.md) · [Timelock + Governor](./07_distribution/33_Timelock.md) |
+| 8. 链下授权与批量调用 | 34–38 | [MerkleTree 白名单](./08_offchain_auth/34_MerkleTree.md) · [ECDSA 数字签名](./08_offchain_auth/35_Signature.md) · [EIP-712 类型化签名](./08_offchain_auth/36_EIP712.md) · [ERC20Permit 无 approve 转账](./08_offchain_auth/37_ERC20Permit.md) · [MultiCall 批量调用](./08_offchain_auth/38_MultiCall.md) |
+| 9. 市场与 DeFi | 39–43 | [DutchAuction 荷兰式拍卖](./09_protocols/39_DutchAuction.md) · [NFTSwap NFT 交换](./09_protocols/40_NFTSwap.md) · [ERC4626 代币化金库](./09_protocols/41_ERC4626.md) · [DEX 去中心化交易所](./09_protocols/42_DEX.md) · [Flashloan 闪电贷](./09_protocols/43_Flashloan.md) |
+| 10. 升级与多签 | 44–48 | [Proxy 基础](./10_upgrade_governance/44_ProxyContract.md) · [Upgrade 可升级](./10_upgrade_governance/45_Upgrade.md) · [TransparentProxy 透明代理](./10_upgrade_governance/46_TransparentProxy.md) · [UUPS 通用可升级标准](./10_upgrade_governance/47_UUPS.md) · [MultisigWallet 多签](./10_upgrade_governance/48_MultisigWallet.md) |
+| 11. 随机数与跨链 | 49–50 | [链上随机数与 Chainlink VRF](./11_external_systems/49_Random.md) · [CrossChainBridge 跨链桥](./11_external_systems/50_CrossChainBridge.md) |
 
 ---
 
@@ -194,6 +220,8 @@ foundryup
 
 # 2. 进入第一个项目
 cd foundry_projects/01_Foundry/03_First_Contract
+# 全新克隆需先安装测试依赖
+forge install foundry-rs/forge-std@v1.16.1 --no-git
 
 # 3. 编译 + 跑测试
 forge build
@@ -234,4 +262,4 @@ forge test -vv
 
 ## 版权
 
-教程文字与项目代码采用 MIT 协议,欢迎二次创作,引用请保留来源。
+教程文字与项目代码采用 [MIT 协议](./LICENSE),欢迎二次创作,引用请保留来源。

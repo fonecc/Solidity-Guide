@@ -1,0 +1,46 @@
+name: Foundry smoke tests
+
+on:
+  push:
+    paths:
+      - 'foundry_projects/**'
+      - '.github/workflows/foundry.yml'
+  pull_request:
+    paths:
+      - 'foundry_projects/**'
+      - '.github/workflows/foundry.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: 01_Foundry/03_First_Contract
+          - project: 06_standards/24_ERC20
+            openzeppelin: v5.2.0
+          - project: 09_protocols/42_DEX
+            openzeppelin: v5.6.1
+    defaults:
+      run:
+        working-directory: foundry_projects/${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.7.1
+      - name: Install dependencies
+        env:
+          OZ_VERSION: ${{ matrix.openzeppelin }}
+        run: |
+          forge install foundry-rs/forge-std@v1.16.1 --no-git
+          if [ -n "$OZ_VERSION" ]; then
+            forge install "OpenZeppelin/openzeppelin-contracts@$OZ_VERSION" --no-git
+          fi
+      - run: forge test --color never
